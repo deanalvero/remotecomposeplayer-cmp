@@ -22,23 +22,23 @@ object ExampleCatalog {
                         val rad = min(cx, cy)
                         val strokeWidth = (rad / 6f)
 
-                        applyPaint {
-                            setStyle(RcPaintStyle.Stroke)
-                            setColor(0xFF333333.toInt())
-                            setStrokeWidth(rad * 0.03f)
+                        paint {
+                            style(RcPaintStyle.Stroke)
+                            color(0xFF333333.toInt())
+                            strokeWidth(rad * 0.03f)
                         }
                         drawCircle(cx, cy, rad * 0.98f)
 
                         val textSize = rad / 5f
-                        applyPaint {
-                            setColor(0xFFEEEEEE.toInt())
-                            setTextSize(textSize)
+                        paint {
+                            color(0xFFEEEEEE.toInt())
+                            textSize(textSize)
                         }
 
-                        applyPaint {
-                            setColor(0xFF0000FF.toInt())
-                            setStrokeWidth(strokeWidth)
-                            setStrokeCap(RcStrokeCap.Round)
+                        paint {
+                            color(0xFF0000FF.toInt())
+                            strokeWidth(strokeWidth)
+                            strokeCap(RcStrokeCap.Round)
                         }
 
                         val hrHand = (hour() + (minutes() % 60f) / 60f) * 30f
@@ -47,10 +47,10 @@ object ExampleCatalog {
                             drawLine(cx, cy, cx, cy - rad / 3f)
                         }
 
-                        applyPaint {
-                            setColor(0xFF00FF00.toInt())
-                            setStrokeWidth(strokeWidth)
-                            setStrokeCap(RcStrokeCap.Round)
+                        paint {
+                            color(0xFF00FF00.toInt())
+                            strokeWidth(strokeWidth)
+                            strokeCap(RcStrokeCap.Round)
                         }
                         save {
                             rotate(minutes() * 6f, cx, cy)
@@ -60,14 +60,14 @@ object ExampleCatalog {
                         save {
                             rotate(seconds() * 6f, cx, cy)
                             val radius = rad * 0.1f
-                            applyPaint {
-                                setStyle(RcPaintStyle.Fill)
-                                setColor(0xFFFF0000.toInt())
+                            paint {
+                                style(RcPaintStyle.Fill)
+                                color(0xFFFF0000.toInt())
                             }
                             drawCircle(cx, cy - rad + (2f.rf * radius), radius)
 
                             rotate(70.rf, cx, cy)
-                            applyPaint { setColor(0xFF000000.toInt()) }
+                            paint { color(0xFF000000.toInt()) }
                         }
                     }
                 }
@@ -109,15 +109,15 @@ object ExampleCatalog {
                     val timeString = hStr + ":" + mStr + ":" + sStr
                     val dateString = dayName + ", " + monthName + " " + dStr
 
-                    applyPaint {
-                        setColor(0xFF00E676.toInt())
-                        setTextSize(w / 16f)
+                    paint {
+                        color(0xFF00E676.toInt())
+                        textSize(w / 16f)
                     }
                     drawTextAnchored(timeString, cx, cy - (w / 20f), 0.5f.rf, 0.5f.rf)
 
-                    applyPaint {
-                        setColor(0xFFBDBDBD.toInt())
-                        setTextSize(w / 25f)
+                    paint {
+                        color(0xFFBDBDBD.toInt())
+                        textSize(w / 25f)
                     }
                     drawTextAnchored(dateString, cx, cy + (w / 12f), 0.5f.rf, 0.5f.rf)
                 }
@@ -173,13 +173,13 @@ object ExampleCatalog {
             val t8 = remoteNamedInteger("t8", 0)
             val turn = remoteNamedInteger("turn", 1)
             val gameState = remoteNamedInteger("gameState", 0)
-            
+
             val cells = listOf(t0, t1, t2, t3, t4, t5, t6, t7, t8)
-            
+
             fun cellValueAt(index: Int, playedIndex: Int, played: RcInteger): RcInteger {
                 return if (index == playedIndex) played else cells[index]
             }
-            
+
             fun winnerExpr(playedIndex: Int, played: RcInteger): RcInteger {
                 val b0 = cellValueAt(0, playedIndex, played)
                 val b1 = cellValueAt(1, playedIndex, played)
@@ -190,7 +190,7 @@ object ExampleCatalog {
                 val b6 = cellValueAt(6, playedIndex, played)
                 val b7 = cellValueAt(7, playedIndex, played)
                 val b8 = cellValueAt(8, playedIndex, played)
-            
+
                 val win = (b0 and b1 and b2) or
                         (b3 and b4 and b5) or
                         (b6 and b7 and b8) or
@@ -199,28 +199,28 @@ object ExampleCatalog {
                         (b2 and b5 and b8) or
                         (b0 and b4 and b8) or
                         (b2 and b4 and b6)
-            
+
                 val fullBoard = ((b0 and 1.ri) or (b0 shr 1)) and
-                    ((b1 and 1.ri) or (b1 shr 1)) and
-                    ((b2 and 1.ri) or (b2 shr 1)) and
-                    ((b3 and 1.ri) or (b3 shr 1)) and
-                    ((b4 and 1.ri) or (b4 shr 1)) and
-                    ((b5 and 1.ri) or (b5 shr 1)) and
-                    ((b6 and 1.ri) or (b6 shr 1)) and
-                    ((b7 and 1.ri) or (b7 shr 1)) and
-                    ((b8 and 1.ri) or (b8 shr 1))
-            
+                        ((b1 and 1.ri) or (b1 shr 1)) and
+                        ((b2 and 1.ri) or (b2 shr 1)) and
+                        ((b3 and 1.ri) or (b3 shr 1)) and
+                        ((b4 and 1.ri) or (b4 shr 1)) and
+                        ((b5 and 1.ri) or (b5 shr 1)) and
+                        ((b6 and 1.ri) or (b6 shr 1)) and
+                        ((b7 and 1.ri) or (b7 shr 1)) and
+                        ((b8 and 1.ri) or (b8 shr 1))
+
                 val draw = fullBoard or (fullBoard shl 1)
                 return win or draw
             }
-            
+
             fun RcActionScope.play(index: Int, cell: RcInteger) {
                 val played = turn + 0
                 setValue(cell, played)
                 setValue(gameState, winnerExpr(index, played))
                 setValue(turn, (turn % 2) + 1)
             }
-            
+
             StateLayout(gameState) {
                 Column(
                     modifier = Modifier
@@ -234,7 +234,7 @@ object ExampleCatalog {
                         listOf(3 to t3, 4 to t4, 5 to t5),
                         listOf(6 to t6, 7 to t7, 8 to t8),
                     )
-            
+
                     rows.forEach { row ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -251,7 +251,7 @@ object ExampleCatalog {
                                         .border(
                                             1.5f,
                                             14f,
-                                            RcColor(0xFF4B5563.toInt()),
+                                            0xFF4B5563.toInt().rcColor(),
                                             RcBorderShape.RoundedRectangle
                                         ),
                                     horizontal = RcHorizontalPositioning.Center,
@@ -268,23 +268,23 @@ object ExampleCatalog {
                                                 .onClick {
                                                     play(index, cell)
                                                 },
-                                            weight = RcWeight.Bold,
+                                            fontWeight = RcFontWeight.Bold,
                                             color = 0xFFF9FAFB.toInt()
                                         )
-            
+
                                         Text(
                                             text = "X",
                                             modifier = Modifier.fillParentMaxSize(),
-                                            weight = RcWeight.Bold,
+                                            fontWeight = RcFontWeight.Bold,
                                             fontSize = 30.rsp,
                                             textAlign = RcTextAlign.Center,
                                             color = 0xFFF9FAFB.toInt()
                                         )
-            
+
                                         Text(
                                             text = "O",
                                             modifier = Modifier.fillParentMaxSize(),
-                                            weight = RcWeight.Bold,
+                                            fontWeight = RcFontWeight.Bold,
                                             fontSize = 30.rsp,
                                             textAlign = RcTextAlign.Center,
                                             color = 0xFFF9FAFB.toInt()
@@ -295,7 +295,7 @@ object ExampleCatalog {
                         }
                     }
                 }
-            
+
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     horizontal = RcHorizontalPositioning.Center,
@@ -304,10 +304,10 @@ object ExampleCatalog {
                     Text(
                         text = "X wins!",
                         fontSize = 30.rsp,
-                        weight = RcWeight.Bold,
+                        fontWeight = RcFontWeight.Bold,
                     )
                 }
-            
+
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     horizontal = RcHorizontalPositioning.Center,
@@ -316,11 +316,10 @@ object ExampleCatalog {
                     Text(
                         text = "O wins!",
                         fontSize = 30.rsp,
-                        weight = RcWeight.Bold,
+                        fontWeight = RcFontWeight.Bold,
                     )
                 }
-            
-            
+
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     horizontal = RcHorizontalPositioning.Center,
@@ -329,7 +328,7 @@ object ExampleCatalog {
                     Text(
                         text = "Draw!!!",
                         fontSize = 30.rsp,
-                        weight = RcWeight.Bold,
+                        fontWeight = RcFontWeight.Bold,
                     )
                 }
             }
@@ -347,7 +346,7 @@ object ExampleCatalog {
                 0xFF3DDC84.toInt(),
                 0xFFFF3B30.toInt(),
             )
-            
+
             Box(modifier = Modifier.fillMaxSize()) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val w = componentWidth()
@@ -355,13 +354,13 @@ object ExampleCatalog {
                     val cx = w / 2f
                     val cy = h / 2f
                     val radius = min(w, h) * 0.4f
-            
+
                     val total = data.sum()
                     var currentAngle = 0f
-            
+
                     for (i in data.indices) {
                         val sweepAngle = (data[i] / total) * 360f
-            
+
                         paint {
                             color(colors[i % colors.size])
                             style(RcPaintStyle.Fill)
@@ -374,7 +373,7 @@ object ExampleCatalog {
                             currentAngle.rf,
                             sweepAngle.rf,
                         )
-            
+
                         paint {
                             color(0xFFFFFFFF.toInt())
                             style(RcPaintStyle.Stroke)
@@ -388,24 +387,23 @@ object ExampleCatalog {
                             currentAngle.rf,
                             sweepAngle.rf,
                         )
-            
+
                         val labelAngle = (currentAngle + sweepAngle / 2f) * PI.toFloat() / 180f
                         val labelRadius = radius * 0.5f
                         val lx = cx + labelRadius * cos(labelAngle)
                         val ly = cy + labelRadius * sin(labelAngle)
-            
+
                         paint {
                             color(0xFFFFFFFF.toInt())
                             textSize(12f)
                             style(RcPaintStyle.Fill)
-                            typeface(RcFontType.Default, RcWeight.Bold, italic = false)
+                            typeface(RcFontType.Default, RcFontWeight.Bold, italic = false)
                         }
                         drawTextAnchored(remoteText(names[i]), lx, ly, 0.5f.rf, 0.5f.rf, 0)
-            
+
                         currentAngle += sweepAngle
                     }
                 }
-            }
             """
     )
 
@@ -429,7 +427,7 @@ object ExampleCatalog {
                         Box(
                             modifier = Modifier.width(60f)
                                 .height(36f)
-                                .clip(RoundedRectShape(20f, 20f, 20f, 20f))
+                                .clip(RcShape.roundedCorner(20f, 20f, 20f, 20f))
                                 .background(0xFF03A9F4.toInt())
                                 .padding(2f),
                             horizontal = RcHorizontalPositioning.End,
@@ -437,15 +435,15 @@ object ExampleCatalog {
                         ) {
                             Box(
                                 modifier = Modifier.size(28f)
-                                    .clip(RoundedRectShape(16f, 16f, 16f, 16f))
+                                    .clip(RcShape.roundedCorner(16f, 16f, 16f, 16f))
                                     .background(0xFFFFFFFF.toInt())
                             )
                         }
-            
+
                         Box(
                             modifier = Modifier.width(60f)
                                 .height(36f)
-                                .clip(RoundedRectShape(20f, 20f, 20f, 20f))
+                                .clip(RcShape.roundedCorner(20f, 20f, 20f, 20f))
                                 .background(0xFF999999.toInt())
                                 .padding(8f),
                             horizontal = RcHorizontalPositioning.Start,
@@ -453,7 +451,7 @@ object ExampleCatalog {
                         ) {
                             Box(
                                 modifier = Modifier.size(20f)
-                                    .clip(RoundedRectShape(10f, 10f, 10f, 10f))
+                                    .clip(RcShape.roundedCorner(10f, 10f, 10f, 10f))
                                     .background(0xFFFFFFFF.toInt())
                             )
                         }
