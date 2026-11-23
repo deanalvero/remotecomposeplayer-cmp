@@ -30,7 +30,7 @@ dependencies {
 
     implementation("androidx.compose.remote:remote-core:1.0.0-alpha24")
     implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha24")
-    implementation("androidx.compose.remote:remote-player-view:1.0.0-alpha24")
+    implementation("androidx.compose.remote:remote-player-compose:1.0.0-alpha24")
 }
 
 android {

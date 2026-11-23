@@ -24,6 +24,7 @@ import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.remote.player.core.RemoteDocument
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,13 +33,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.deanalvero.remotecomposeplayer.RemoteComposeOperationsList
-import androidx.compose.remote.player.view.RemoteComposePlayer
 import androidx.compose.ui.unit.sp
-import io.github.deanalvero.remotecomposeplayer.RemoteComposePlayer
 
 @SuppressLint("RestrictedApi")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -123,16 +121,11 @@ fun CompareScreen(
 
                         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                             when (selectedTab) {
-                                0 -> AndroidView(
-                                    factory = {
-                                        RemoteComposePlayer(it).apply {
-                                            setDocument(state.data)
-                                        }
-                                    },
-                                    update = { it.setDocument(state.data) },
+                                0 -> androidx.compose.remote.player.compose.impl.RemoteComposePlayer(
+                                    document = RemoteDocument(state.data),
                                     modifier = Modifier.fillMaxSize()
                                 )
-                                1 -> RemoteComposePlayer(
+                                1 -> io.github.deanalvero.remotecomposeplayer.RemoteComposePlayer(
                                     rcBytes = state.data,
                                     modifier = Modifier.fillMaxSize()
                                 )
