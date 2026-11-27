@@ -104,7 +104,7 @@ object ExampleCatalog {
                     val mStr = createTextFromFloat(trueMinutes, 2, 0, 12)
                     val sStr = createTextFromFloat(trueSeconds, 2, 0, 12)
 
-                    val dStr = createTextFromFloat(dayOfMonth(), 1, 0, 4)
+                    val dStr = createTextFromFloat(dayOfMonth(), 2, 0, 4)
 
                     val timeString = hStr + ":" + mStr + ":" + sStr
                     val dateString = dayName + ", " + monthName + " " + dStr
