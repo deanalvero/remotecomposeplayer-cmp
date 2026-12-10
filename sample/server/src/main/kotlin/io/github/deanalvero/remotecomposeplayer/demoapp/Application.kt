@@ -15,6 +15,7 @@ import androidx.compose.remote.creation.dsl.background
 import androidx.compose.remote.creation.dsl.createRcBuffer
 import androidx.compose.remote.creation.dsl.fillMaxSize
 import androidx.compose.remote.creation.dsl.fillMaxWidth
+import androidx.compose.remote.creation.dsl.min
 import androidx.compose.remote.creation.dsl.padding
 import androidx.compose.remote.creation.profile.Profile
 import io.ktor.server.application.*

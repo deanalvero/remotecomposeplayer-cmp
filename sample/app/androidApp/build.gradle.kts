@@ -28,9 +28,9 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(compose.materialIconsExtended)
 
-    implementation("androidx.compose.remote:remote-core:1.0.0-alpha24")
-    implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha24")
-    implementation("androidx.compose.remote:remote-player-compose:1.0.0-alpha24")
+    implementation("androidx.compose.remote:remote-core:1.0.0-alpha25")
+    implementation("androidx.compose.remote:remote-player-core:1.0.0-alpha25")
+    implementation("androidx.compose.remote:remote-player-compose:1.0.0-alpha25")
 }
 
 android {
